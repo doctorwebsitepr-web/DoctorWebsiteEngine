@@ -234,5 +234,10 @@ class UserController extends Controller
                 header('location: /');
             }
        }
+    }
+
+    public function perfilUser() {
+        //$this->dd($datos);
+	    $this->view('userViews/perfiluser', []);
     } 
 } 
