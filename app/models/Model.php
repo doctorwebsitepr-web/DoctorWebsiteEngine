@@ -134,4 +134,82 @@ class Model
 
         return $model_list;
     }
+
+   /**
+     * Selecciona un único registro basado en condiciones.
+     * 
+     * @param array $condiciones Array asociativo con la condición (ej. ['correo' => $email])
+     * @return static|null Retorna la instancia del modelo o null si no existe.
+     */
+    public static function seleccionarUno(array $condiciones) 
+    {
+        self::init();
+
+        // Usamos DB::where en lugar de DB::select para aplicar condiciones
+        $resultados = DB::where(static::$table, $condiciones);
+
+        // Si no hay resultados, retornamos null
+        if (empty($resultados)) {
+            return null;
+        }
+
+        // Tomamos el primer resultado de la base de datos
+        $modelData = $resultados[0];
+
+        // Retornamos una única instancia del objeto con sus datos sanitizados
+        return new static($modelData, self::sanitize($modelData));
+    }
+
+    /**
+     * Ejecuta una operación UPDATE del lenguaje SQL buscando la seguridad.
+     * Este método crea una consulta SQL y la ejecuta usando la operación UPDATE, evitando errores.
+     *
+     * El proceso: Inicializa DB -> Existe uno? -> self::sanitize($data); -> Query -> return $stmt->execute($values)
+     *
+     *  @param array $data Arreglo columna (Nombre de la columna de la tabla SQL) y el nuevo valor.
+     *                     Ejemplo: ['estado_tarea' => 'Completada']
+     *
+     * @param array $conditions Arreglo ['columna' => valor]. Puedes tener una condición o varias condiciones (SQL AND).
+     *                          Ejemplo: ['id' => 5, 'id_user' => 2]
+     *
+     * @return bool
+     *      return TRUE si hubo consulta SQL.
+     *      return FALSE si no cumple con las condicones o mala escritura de columnas SQL.
+     */
+    public static function actualizarEnLaDB(array $data, array $conditions): bool
+    {
+        self::init();
+
+        // Verificar si la fila existe antes de actualizar
+        if (!self::existeEnLaDB($conditions)) {
+            return false; // No existe, no se puede actualizar
+        }
+
+        // Sanitizar los datos
+        $data = self::sanitize($data);
+
+        // Construir el SQL dinámicamente
+        $setClauses = [];
+        $values = [];
+
+        foreach ($data as $columna => $valor) {
+            $setClauses[] = "$columna = ?";
+            $values[] = $valor;
+        }
+
+        $whereClauses = [];
+        foreach ($conditions as $columna => $valor) {
+            $whereClauses[] = "$columna = ?";
+            $values[] = $valor; // se añaden después de los valores del SET
+        }
+
+        $sql = "UPDATE " . static::$table .
+            " SET " . implode(", ", $setClauses) .
+            " WHERE " . implode(" AND ", $whereClauses);
+
+        // Preparar y ejecutar
+        $stmt = DB::getConnection()->prepare($sql);
+        return $stmt->execute($values);
+    }
+
 }

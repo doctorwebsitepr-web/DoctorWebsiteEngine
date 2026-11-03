@@ -142,6 +142,11 @@ class UserController extends Controller
     }
 
     public function iniciarUserPost() {
+       
+         if (session_status() == PHP_SESSION_NONE) {
+            session_start();
+        }
+        
         if( $_SERVER['REQUEST_METHOD'] === "POST" ) { 
             $errores = [];
             
@@ -171,20 +176,31 @@ class UserController extends Controller
 
             if ($errores) {
             // Muestra errores
+            $this->dd($passwordUser);
             } else {
-                $passwordHash = password_hash($passwordUser, PASSWORD_DEFAULT);
-                
-                $data = [
-                    'correo' => $emailUser,
-                    'username' => $usernameUser,
-                    'password_hash' => $passwordHash,
-                    'role' => 'user',
-                    'estado_cuenta' => 'active'
-                ];
-                
-                $this->dd($data);
-                \UserModel::insertDB($data);
-                header('location: /');
+                if(\UserModel::existeEnLaDB(['correo'=> $emailUser]) ) {
+                        $user = \UserModel::seleccionarUno(['correo' => $emailUser]);
+                        if (password_verify($passwordUser, $user->password_hash)) {
+                            // Contraseña correcta
+                            $_SESSION['user_id'] = $user->id;
+
+                            $_SESSION['nombre'] = $user->nombre;
+                            $_SESSION['apellido_paterno'] = $user->apellido_paterno;
+                            $_SESSION['apellido_materno'] = $user->apellido_materno;
+                            $_SESSION['username'] = $user->username;
+                            $_SESSION['email'] = $user->correo;
+                            $_SESSION['role'] = $user->role;
+                            $_SESSION['estado_cuenta'] = $user->estado_cuenta;
+                            $_SESSION['created_at'] = $user->created_at;
+                            header('location: /user/perfiluser');
+                        } else {
+                         // Contraseña incorrecta
+                         $errores[] = 'La contraseña es incorrecta.';
+                         header('location: /user/formuseriniciar?email=' . urlencode($emailUser));
+                        }
+                } else { 
+                    header('location: /');
+                }
             }
        }
     }
@@ -238,6 +254,52 @@ class UserController extends Controller
 
     public function perfilUser() {
         //$this->dd($datos);
-	    $this->view('userViews/perfiluser', []);
-    } 
+        if (session_status() == PHP_SESSION_NONE) {
+            session_start();
+            $this->view('userViews/perfiluser', [
+                'username' => $_SESSION['username'] ?? 'Invitado',
+                'email' => $_SESSION['email'] ?? 'No proporcionado',
+                
+            ]);
+        }
+    }
+    
+    public function perfilUserPost() {
+        if (session_status() == PHP_SESSION_NONE) {
+            session_start();
+        }
+        
+        if( $_SERVER['REQUEST_METHOD'] === "POST" ) { 
+            $errores = [];
+            
+            $obtenerTexto = static function (string $campo) : string {
+                $valor = $_POST[$campo];
+                return is_string($valor) ? trim($valor) : '';
+            };
+            $nombreUser = $obtenerTexto('name');
+            $apellidoPaternoUser = $obtenerTexto('apellidoPaterno');
+            $apellidoMaternoUser = $obtenerTexto('apellidoMaterno');
+
+            if ($errores) {
+                // Muestra errores
+            } else {
+                // Actualiza la información del usuario en la base de datos
+                $data = [
+                    'nombre' => $nombreUser,
+                    'apellido_paterno' => $apellidoPaternoUser,
+                    'apellido_materno' => $apellidoMaternoUser,
+                    'updated_at' => date('Y-m-d H:i:s')
+                ];
+                
+                \UserModel::actualizarEnLaDB($data, ['id' => $_SESSION['user_id']]);
+                
+                // Actualiza la información en la sesión
+                $_SESSION['nombre'] = $nombreUser;
+                $_SESSION['apellido_paterno'] = $apellidoPaternoUser;
+                $_SESSION['apellido_materno'] = $apellidoMaternoUser;
+
+                header('location: /user/perfiluser');
+            }
+       }
+    }
 } 

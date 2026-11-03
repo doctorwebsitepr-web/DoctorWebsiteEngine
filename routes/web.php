@@ -16,5 +16,7 @@ $router->get('/user/formuserverificar', [UserController::class, 'verificarUserFo
 $router->post('/user/formuserfuncionverificar', [UserController::class, 'verificarUserPost']);
 
 $router->get('/user/alluser', [UserController::class, 'allUser']);
+
 $router->get('/user/perfiluser', [UserController::class, 'perfilUser']);
+$router->post('/user/formperfiluseractualizar', [UserController::class, 'perfilUserPost']);
 // Termina User

@@ -101,4 +101,10 @@ final class DB
 
         return $statement->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public static function getConnection(): PDO
+    {
+        self::connect();
+        return self::$database;
+    }
 }

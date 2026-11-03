@@ -1,6 +1,9 @@
 <?php
-session_start();
-$_SESSION['email'] = "test@gmail.com";
+
+if (session_status() == PHP_SESSION_NONE) {
+        session_start();
+    }
+
 if (!isset($_SESSION['email'])) {
     // Si no hay usuario, ¿qué ocurre?
     require_once("perfil/nouser.php");
@@ -8,4 +11,5 @@ if (!isset($_SESSION['email'])) {
     // Y si, si, ¿qué ocurre?
     require_once("perfil/siuser.php");
 }
+
 ?>
