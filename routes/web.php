@@ -1,8 +1,10 @@
 <?php
 use App\Controllers\HomeController;
 use App\Controllers\UserController;
+use App\Controllers\ProductoController;
 require_once BASE_PATH . 'app/controllers/HomeController.php';
 require_once BASE_PATH . 'app/controllers/UserController.php';
+require_once BASE_PATH . 'app/controllers/ProductoController.php';
 $router->get('/', [HomeController::class, 'index']);
 
 // Empieza User
@@ -20,3 +22,7 @@ $router->get('/user/alluser', [UserController::class, 'allUser']);
 $router->get('/user/perfiluser', [UserController::class, 'perfilUser']);
 $router->post('/user/formperfiluseractualizar', [UserController::class, 'perfilUserPost']);
 // Termina User
+
+// Empieza Producto
+$router->get('/producto/allproducto', [ProductoController::class, 'allProducto']);
+// Termina Producto

@@ -1,0 +1,738 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Colores Texto */
+    --text-dark: #171717;
+    --text-light: #525252;
+    --extra-light: #a3a3a3;
+
+    /* Fuente */
+    --header-font: 'Rubik', serif;
+
+    /* Colores fijos */
+    --white: #fefefe;
+
+    /* Condicion de Ancho */
+    --max-width: 1200px;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.section_container {
+    max-width: var(--max-width);
+    margin: auto;
+    padding: 5rem 1rem;
+}
+
+.section_header {
+    margin-bottom: 1rem;
+    font-size: 2rem;
+    font-weight: 400;
+    font-family: var(--header-font);
+    color: var(--text-dark);
+    text-align: center;
+}
+
+.section_description {
+    color: var(--text-light);
+    line-height: 1.75rem;
+    text-align: center;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    outline: none;
+    border: none;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--white);
+    background-color: var(--text-dark);
+    border-radius: 5px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: var(--text-light);
+}
+
+img {
+    display: flex;
+    width: 100%;
+}
+
+a {
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+html,
+body {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Rubik', sans-serif;
+}
+
+/* Primer paso header para teléfono EMPIEZA */ 
+.header {
+    min-height: 600px;
+    position: relative;
+    background-image: linear-gradient(to bottom, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.35) 40%,rgba(0,0,0,0.85) 100%), url("res/header1.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+
+nav {
+    position: fixed;
+    isolation: isolate;
+    top: 0;
+    width: 100%;
+    max-width: var(--max-width);
+    margin: auto;
+    z-index: 9;
+}
+
+.nav_header {
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background-color: var(--text-dark);
+}
+
+.nav_logo {
+    /*  
+        Depende el apellido del cliente hay que ajustar este valor. 
+        ¿Hay una mejor manera de hacer esto? 
+    */
+    max-width: 120px;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    font-family: var(--header-font);
+    color: var(--white);
+}
+
+.logo-name {
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+.logo-lastname {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    position: relative;
+}
+
+.logo-lastname::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 40%;
+    height: 2px;
+    background-color: var(--white);
+    opacity: 0.7;
+}
+
+.nav_menu_btn {
+    font-size: 1.5rem;
+    color: var(--white);
+    cursor: pointer;
+}
+
+.nav_links {
+    list-style: none;
+    position: absolute;
+    width: 100%;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 2rem;
+    background-color: var(--text-dark);
+    transform: translateY(-100%);
+    transition: 0.5s;
+    z-index: -1;
+}
+
+.nav_links.open {
+    transform: translateY(0);
+}
+
+.nav_links .nav_logo {
+    display: none;
+}
+
+.nav_links a {
+    padding-bottom: 5px;
+    font-weight: 500;
+    color: var(--white);
+    border-bottom: 2px solid transparent;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.nav_links a:hover {
+    border-color: var(--white);
+}
+/*Primer paso header para teléfono TERMINA*/
+
+/*segundo paso des para teléfono EMPIEZA*/
+.about_container {
+    text-align: center;
+}
+
+.about_container::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 2px;
+    background-color: var(--text-dark);
+    margin: 2.5rem auto 0;
+    opacity: 0.2;
+}
+
+.about_container .section_container {
+    max-width: 900px;
+    margin-inline: auto;
+    margin-bottom: 2rem;
+}
+.brand-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 3rem;
+    color: var(--text-dark);
+}
+
+.brand-mark {
+    width: 70px;
+    height: 70px;
+    border: 2px solid var(--text-dark);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-family: var(--header-font);
+}
+
+.brand-name {
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-light);
+}
+/*segundo paso des para teléfono TERMINA*/
+
+/*Tercer paso portafolio para teléfono EMPIEZA*/
+.portafolio_grid {
+    margin-top: 2rem;
+    display: grid;
+    gap: 1rem;
+}
+
+.portafolio_card {
+    position: relative;
+    isolation: isolate;
+    height: 320px; /* controla la altura fija de cada fila */
+    overflow: hidden;
+}
+
+.portafolio_card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;   /* magia profesional */
+    object-position: center;
+    transition: transform 0.5s ease;
+}
+
+.portafolio_card:hover img {
+    transform: scale(1.08);
+}
+
+.portafolio_card::after {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+    font-family: var(--header-font);
+    color: var(--white);
+    text-shadow: 0 4px 20px rgba(0,0,0,0.7);
+    letter-spacing: 10px;
+}
+
+.portafolio_card:nth-child(1)::after {
+    content: "Isla de PR";
+}
+
+.portafolio_card:nth-child(2)::after {
+    content: "Bodas";
+}
+
+.portafolio_card:nth-child(3)::after {
+    content: "Aves exóticas";
+}
+
+.portafolio_content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: 0.3s;
+    z-index: 1;
+}
+
+.portafolio_card:hover .portafolio_content {
+    opacity: 1;
+}
+/*Tercer paso portafolio para teléfono TERMINA*/
+
+/*Cuarto paso services para teléfono EMPIEZA*/
+.service {
+    position: relative;
+    background-image: linear-gradient(rgba(0,0,0,0.88),rgba(0,0,0,0.88)), url("res/back4.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.service_container {
+    position: relative;
+    z-index: 1;
+}
+
+.service_container .section_header {
+    color: var(--white);
+}
+
+.service_container .section_description {
+    max-width: 650px;
+    margin: 1rem auto 0;
+    color: var(--extra-light);
+}
+
+.service_grid {
+    margin-top: 4rem;
+    display: grid;
+    gap: 1.75rem;
+}
+
+.service_card {
+    position: relative;
+    padding: 3rem 2rem;
+    text-align: center;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(6px);
+    transition: transform 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
+}
+
+.service_card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255,255,255,0.35);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+}
+
+.service_icon {
+    width: 64px;
+    height: 64px;
+    margin-inline: auto;
+    margin-bottom: 1.5rem;
+    display: grid;
+    place-items: center;
+    font-size: 1.9rem;
+    color: var(--white);
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.service_card h4 {
+    font-size: 1.4rem;
+    font-weight: 500;
+    font-family: var(--header-font);
+    color: var(--white);
+    margin-bottom: 0.75rem;
+    letter-spacing: 1.5px;
+}
+
+.service_card p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--extra-light);
+}
+/*Cuarto paso services para teléfono TERMINA*/
+
+/*Quinto paso clientes para teléfono EMPIEZA*/
+.client_container {
+    padding-bottom: 2rem;
+}
+
+.swiper {
+    margin-top: 2rem;
+    padding-bottom: 3rem;
+    width: 100%;
+}
+
+.client_card {
+    max-width: 900px;
+    margin-inline: auto;
+    text-align: center;
+    position: relative;
+    padding: 2rem 1.5rem;
+}
+
+.client_card .quote {
+    font-size: 3rem;
+    color: var(--extra-light);
+    opacity: 0.3;
+    margin-bottom: 1rem;
+    display: inline-block;
+}
+
+.client_card img {
+    max-width: 110px;
+    margin-inline: auto;
+    margin-bottom: 1.5rem;
+    border-radius: 50%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.client_card p {
+    font-size: 1.05rem;
+    color: var(--text-light);
+    line-height: 1.8;
+    max-width: 700px;
+    margin-inline: auto;
+    margin-bottom: 1.5rem;
+}
+
+.client_card h4 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.3rem;
+}
+
+.client_role {
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--extra-light);
+}
+
+.swiper-pagination-bullet-active {
+    background-color: var(--text-dark);
+}
+/*Quinto paso clientes para teléfono TERMINA*/
+
+/*SEXTO paso galeria para teléfono EMPIEZA*/
+.gallery_grid {
+    margin-block: 2rem;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-auto-rows: 350px;
+}
+
+.gallery_item {
+    position: relative;
+    overflow: hidden;
+}
+
+.gallery_item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.gallery_item:hover img {
+    transform: scale(1.06);
+}
+
+.gallery_grid:hover img:not(:hover) {
+    opacity: 0.5;
+}
+
+.gallery_btn {
+    text-align: center;
+}
+/*SEXTO paso galeria para teléfono TERMINA*/
+
+/* Septimo paso redes sociales para telefono Empieza */
+.social_container {
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    padding-bottom: 4rem;
+    background-color: var(--text-dark);
+}
+.social_container .section_header {
+    color: var(--white);
+}
+
+.social_grid {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1.5rem;
+}
+
+.social_card {
+    position: relative;
+    padding: 2.5rem 1rem;
+    text-align: center;
+    border: 1px solid rgba(0,0,0,0.1);
+    color: var(--text-dark);
+    border-radius: 12px;
+    transition: 0.4s ease;
+    overflow: hidden;
+    background-color: var(--white);
+}
+
+.social_card i {
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+.social_card span {
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-light);
+}
+
+.social_card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--text-dark);
+    opacity: 0;
+    transition: 0.4s;
+    z-index: -1;
+}
+
+.social_card:hover {
+    transform: translateY(-8px);
+    color: var(--white);
+    border-color: var(--text-dark);
+}
+
+.social_card:hover span {
+    color: var(--extra-light);
+}
+
+.social_card:hover::after {
+    opacity: 1;
+}
+/* Septimo paso redes sociales para telefono Empieza */
+
+/* Octavo paso footer para telefono Empieza */
+.footer_container {
+    display: grid;
+    gap: 4rem 0;
+    align-items: center;
+}
+
+.footer_col {
+    padding-inline: 2rem;
+}
+
+.footer_links {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.footer_links a {
+    display: block;
+    font-weight: 600;
+    color: var(--text-dark);
+    text-align: center;
+}
+
+.footer_links a:hover {
+    color: var(--text-light);
+}
+
+.footer_col h4 {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    text-align: center;
+}
+
+.footer_col p {
+    color: var(--text-light);
+    line-height: 1.75rem;
+    text-align: center;
+}
+
+.footer_bar {
+    padding: 1rem;
+    font-size: 0.9rem;
+    color: var(--extra-light);
+    background-color: var(--text-dark);
+    text-align: center;
+}
+/* Octavo paso footer para telefono Termina */
+
+@keyframes scroll {
+    to {
+        transform: translateX(calc(-50% - 0.5rem));
+    }
+}
+
+@media (width > 540px) {
+    /*Tercer paso portafolio para teléfono EMPIEZA*/
+    .portafolio_grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    /*Tercer paso portafolio para teléfono TERMINA*/
+
+    /*Cuarto paso services para teléfono EMPIEZA*/
+    .service_grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    /*Cuarto paso services para teléfono TERMINA*/
+
+    /*SEXTO paso galeria para teléfono EMPIEZA*/
+    .gallery_grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    /*SEXTO paso galeria para teléfono TERMINA*/
+}
+
+@media (width > 768px) {
+    /* Primer paso header para > 768 EMPIEZA */ 
+    .header {
+        min-height: 650px;
+    }
+
+    nav {
+        padding: 2rem 1rem;
+        position: static;
+        max-width: var(--max-width);
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .nav_header {
+        display: block;
+        background: transparent;
+        padding: 0;
+    }
+
+    .nav_links {
+        padding: 0;
+        width: 100%;
+        position: static;
+        transform: none;
+        flex-direction: row;
+        justify-content: space-between;
+        background-color: transparent;
+        padding-left: 1rem;
+        margin-left: 1rem;
+    }
+
+    .nav_links .nav_logo {
+        display: block;
+    }
+
+    .nav_links .nav_logo .logo {
+        max-width: 150px;
+    }
+
+    .nav_header .nav_logo {
+        max-width: none;
+    }
+
+    /* Ocultamos botón hamburguesa */
+    .nav_menu_btn {
+        display: none;
+    }
+    /* Primer paso header para > 768 TERMINA */ 
+
+    /*Tercer paso portafolio para > 768 EMPIEZA*/
+    .portafolio_grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    /*Tercer paso portafolio para > 768 TERMINA*/
+
+    /*Cuarto paso services para > 768 EMPIEZA*/
+    .service_grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    /*Cuarto paso services para teléfono TERMINA*/
+
+    /*SEXTO paso galeria > 768 EMPIEZA*/
+    .gallery_grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    /*SEXTO paso galeria para > 768 TERMINA*/
+    
+    /*SEPTIMO paso galeria para teléfono EMPIEZA*/
+    .social_grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .footer_container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer_col:nth-child(1) {
+        grid-area: 1/1/2/3;
+    }
+
+    .footer_col:nth-child(3) {
+        border-left: 2px solid var(--text-dark);
+    }
+    /*SEPTIMO paso galeria para teléfono TERMINA*/
+}
+
+@media (width > 1024) {
+    /* Primer paso header para > 1024 EMPIEZA */ 
+    .header {
+        min-height: 700px;
+    }
+    /* Primer paso header para > 1024 TERMINA */ 
+
+    /*Tercer paso portafolio para > 1024 EMPIEZA*/
+    .portafolio_grid {
+        gap: 2rem;
+    }
+    /*Tercer paso portafolio para > 1024 TERMINA*/
+}
