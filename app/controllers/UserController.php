@@ -263,6 +263,18 @@ class UserController extends Controller
             ]);
         }
     }
+
+     public function cerrarSesion() {
+        if (session_status() == PHP_SESSION_NONE) {
+            session_start();
+        }
+        session_unset();
+        session_destroy(); 
+        // quizas un mensaje informando que la sesión se ha cerrado correctamente
+        // $_SESSION['mensaje'] = "Sesión cerrada correctamente.";
+        header("Location: /");
+        exit; 
+    }
     
     public function perfilUserPost() {
         if (session_status() == PHP_SESSION_NONE) {

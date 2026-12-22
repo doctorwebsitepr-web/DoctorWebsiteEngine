@@ -21,6 +21,8 @@ $router->get('/user/alluser', [UserController::class, 'allUser']);
 
 $router->get('/user/perfiluser', [UserController::class, 'perfilUser']);
 $router->post('/user/formperfiluseractualizar', [UserController::class, 'perfilUserPost']);
+
+$router->get('/user/cerrarsesion', [UserController::class, 'cerrarSesion']);
 // Termina User
 
 // Empieza Producto
