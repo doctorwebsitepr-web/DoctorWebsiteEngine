@@ -71,8 +71,9 @@ class Router {
 
 			}
 		
-		}
-		$this.sendNotFound();	
+		} else {
+            $this->sendNotFound();
+        }
 	}
 
     /**
@@ -83,10 +84,43 @@ class Router {
      *  @return void
      */
 	private function sendNotFound(): void
-    	{
+    {
         	http_response_code(404);
         	echo '404 - Página no encontrada';
-    	}
+    }
+
+
+    /**
+     * Este método se utiliza para devolver todas las rutas de la aplicación 
+     *  
+     * @example
+     *  dd($router->getRoutes());
+     * 
+     *  @param none
+     *  @return array
+     */
+    public function getRoutes(): array
+    {
+        return $this->routes;
+    }
+
+    /**
+     * Este método pinta todas las rutas.  
+     *  
+     * @example
+     *  $router->dumpRoutes();
+     * 
+     *  @param none
+     *  @return void
+     */
+    public function dumpRoutes(): void
+    {
+        echo '<pre>';
+        var_dump($this->routes);
+        echo '</pre>';
+    }
+
+
 
 
 }
