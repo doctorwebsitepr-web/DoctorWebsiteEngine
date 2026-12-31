@@ -1,5 +1,5 @@
 <?php
-// Defenir Const
+// Tener una referencia de las rutas en todas APP
 define('BASE_PATH', realpath(__DIR__ . '/../') . DIRECTORY_SEPARATOR);
 
 

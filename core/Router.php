@@ -7,7 +7,7 @@ namespace Core;
  * por el usuario en el buscador del navegador web. 
  *
  * @author Joseph Figueroa
- * @version 1.0
+ * @version 2.0
  */
 class Router {
 	private array $routes = [];
@@ -67,9 +67,13 @@ class Router {
 				if ( method_exists($controllerInstance, $action)) {
 					$controllerInstance->$action();
 					return;
-				}
+				} else {
+                    $this->sendNotFound();
+                }
 
-			}
+			} else {
+                $this->sendNotFound();
+            }
 		
 		} else {
             $this->sendNotFound();
@@ -85,8 +89,8 @@ class Router {
      */
 	private function sendNotFound(): void
     {
-        	http_response_code(404);
-        	echo '404 - Página no encontrada';
+        http_response_code(404);
+        echo '404 - Página no encontrada';
     }
 
 
